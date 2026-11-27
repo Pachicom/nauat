@@ -1,0 +1,2527 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NAUAT - RESTAURANT & COFFEE</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg-main: #faf7f2;
+      --bg-card: #ffffff;
+      --bg-dark: #231c18;
+      --text-main: #2c2420;
+      --text-muted: #6e6259;
+      --accent: #a85d34;
+      --accent-hover: #8c4b27;
+      --border: #e6dfd5;
+      --radius: 12px;
+      --shadow: 0 8px 24px rgba(44, 36, 32, 0.06);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: var(--bg-main);
+      color: var(--text-main);
+      line-height: 1.6;
+    }
+
+    body.modal-open {
+      overflow: hidden;
+    }
+
+    h1, h2, h3, .logo {
+      font-family: 'Playfair Display', serif;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    .section {
+      padding: 80px 0;
+    }
+
+    .section__header {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+
+    .section__header h2 {
+      font-size: 2.25rem;
+      margin-bottom: 8px;
+    }
+
+    .section__header p {
+      color: var(--text-muted);
+    }
+
+    /* Кнопки */
+    .btn {
+      display: inline-block;
+      padding: 12px 24px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 500;
+      font-family: 'Inter', sans-serif;
+      transition: all 0.2s ease;
+      cursor: pointer;
+      border: none;
+    }
+
+    .btn--primary {
+      background-color: var(--accent);
+      color: #fff;
+    }
+
+    .btn--primary:hover {
+      background-color: var(--accent-hover);
+    }
+
+    .btn--secondary {
+      background-color: rgba(255, 255, 255, 0.15);
+      color: #fff;
+      backdrop-filter: blur(4px);
+    }
+
+    .btn--secondary:hover {
+      background-color: rgba(255, 255, 255, 0.25);
+    }
+
+    .btn--outline {
+      border: 1px solid var(--accent);
+      color: var(--accent);
+      background: transparent;
+      padding: 8px 18px;
+    }
+
+    .btn--outline:hover {
+      background-color: var(--accent);
+      color: #fff;
+    }
+
+    /* Шапка */
+    .header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background-color: rgba(250, 247, 242, 0.92);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .header__inner {
+      height: 72px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .logo {
+      display: inline-flex;
+      align-items: center;
+      text-decoration: none;
+    }
+
+    .logo__img {
+      height: 44px;
+      width: 88px;
+      object-fit: contain;
+      display: block;
+    }
+
+    .logo span {
+      color: var(--accent);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+    }
+
+    .nav a,
+    .nav__menu-trigger {
+      text-decoration: none;
+      color: var(--text-main);
+      font-weight: 500;
+      font-size: 0.95rem;
+      font-family: 'Inter', sans-serif;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 0;
+    }
+
+    .nav a:hover,
+    .nav__menu-trigger:hover {
+      color: var(--accent);
+    }
+
+    /* Первый экран */
+    .hero {
+      min-height: 78vh;
+      display: flex;
+      align-items: center;
+      background: linear-gradient(rgba(26, 20, 16, 0.62), rgba(26, 20, 16, 0.62)),
+                  url('https://instagram.fkgf2-1.fna.fbcdn.net/v/t51.82787-15/655932134_18106554011499104_8285357657842004910_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=100&_nc_map=urlgen_bucketless&ig_cache_key=MzQ0Njg3MDQzMjk5ODc4NTk0NA%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHMuMTQ0MC5zZHIucmVndWxhcl9waG90by5DMyJ9&_nc_ohc=XfrGasB-tC4Q7kNvwEUryJg&_nc_oc=AdoU3XT2Wvp-paGwoVz-FSpjbHI64xxYEx4wpbjeX45ixOE1UPsnZLWfo-cSHpx-bAMRHl97Iu9An2auYLNt_AV0&_nc_zt=23&_nc_ht=instagram.fkgf2-1.fna&_nc_gid=6n9QXRer8uR_nOjSTvDzlw&_nc_ss=7b7a8&_nc_ct=RQosPBUIFQIlBAAAAA&oh=00_AQShFPWG9GBQBBx-bzVHoOdsndz-7GxGA2HwftSWt8jCAg&oe=6B0B3C57') center/cover no-repeat;
+      color: #fff;
+    }
+
+    .hero__content {
+      max-width: 650px;
+    }
+
+    .hero__tag {
+      display: inline-block;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      font-size: 0.8rem;
+      margin-bottom: 16px;
+      color: #e6c5a8;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.4rem, 5vw, 3.6rem);
+      line-height: 1.15;
+      margin-bottom: 20px;
+    }
+
+    .hero p {
+      font-size: 1.1rem;
+      color: #ece6df;
+      margin-bottom: 32px;
+    }
+
+    .hero__actions {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    /* О нас */
+    .about__grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 48px;
+      align-items: center;
+    }
+
+    .about__text h2 {
+      font-size: 2rem;
+      margin-bottom: 16px;
+    }
+
+    .about__text p {
+      color: var(--text-muted);
+      margin-bottom: 24px;
+    }
+
+    .about__features {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .about__features li {
+      padding-left: 18px;
+      border-left: 3px solid var(--accent);
+    }
+
+    .about__image img {
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+
+    /* Блок вызова окна меню */
+    .menu-cta {
+      background-color: #fff;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .menu-cta__box {
+      background: var(--bg-main);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 44px 32px;
+      text-align: center;
+      max-width: 760px;
+      margin: 0 auto;
+    }
+
+    .menu-cta__box h2 {
+      font-size: 2.1rem;
+      margin-bottom: 16px;
+    }
+
+    .menu-cta__box p {
+      color: var(--text-muted);
+      margin-bottom: 24px;
+    }
+
+    /* Выезжающее сверху модальное окно меню (список по категориям) */
+    .menu-drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(24, 18, 15, 0.58);
+      backdrop-filter: blur(4px);
+      z-index: 500;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 24px;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.25s ease, visibility 0.25s ease;
+    }
+
+    .menu-drawer-backdrop.open {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .menu-drawer {
+      width: 100%;
+      max-width: 820px;
+      max-height: 88vh;
+      background: var(--bg-main);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: 0 20px 50px rgba(24, 18, 15, 0.28);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      transform: translateY(-42px);
+      opacity: 0;
+      transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease;
+    }
+
+    .menu-drawer-backdrop.open .menu-drawer {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    .menu-drawer__header {
+      padding: 20px 24px;
+      background: var(--bg-card);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .menu-drawer__header h2 {
+      font-size: 1.55rem;
+    }
+
+    .menu-drawer__close {
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg-main);
+      color: var(--text-main);
+      font-size: 1.5rem;
+      line-height: 1;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .menu-drawer__close:hover {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    .menu-drawer__toolbar {
+      padding: 14px 24px;
+      background: var(--bg-card);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .menu-drawer__tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      max-height: 92px;
+      overflow-y: auto;
+    }
+
+    .category-tab {
+      padding: 7px 16px;
+      border: 1px solid var(--border);
+      background: var(--bg-main);
+      border-radius: 999px;
+      cursor: pointer;
+      font-size: 0.88rem;
+      font-weight: 500;
+      color: var(--text-main);
+      transition: all 0.2s ease;
+    }
+
+    .category-tab.active,
+    .category-tab:hover {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+
+    .menu-drawer__search {
+      padding: 8px 14px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--bg-main);
+      min-width: 210px;
+      font-family: inherit;
+      font-size: 0.9rem;
+    }
+
+    .menu-drawer__search:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+
+    .menu-drawer__body {
+      padding: 24px;
+      overflow-y: auto;
+    }
+
+    /* Список блюд по категориям */
+    .menu-category-block {
+      margin-bottom: 28px;
+    }
+
+    .menu-category-block:last-child {
+      margin-bottom: 0;
+    }
+
+    .menu-category-block__title {
+      font-size: 1.35rem;
+      color: var(--text-main);
+      padding-bottom: 8px;
+      margin-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .menu-list {
+      list-style: none;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 0 20px;
+    }
+
+    .menu-list__item {
+      padding: 14px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .menu-list__item:last-child {
+      border-bottom: none;
+    }
+
+    .menu-list__item--with-thumb {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+    }
+
+    .menu-list__thumb {
+      width: 68px;
+      height: 68px;
+      object-fit: cover;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      flex-shrink: 0;
+      cursor: zoom-in;
+    }
+
+    .menu-list__content {
+      flex: 1 1 auto;
+      min-width: 0;
+    }
+
+    .menu-list__row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .menu-list__name-wrap {
+      display: flex;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .menu-list__name {
+      font-weight: 600;
+      font-size: 1rem;
+      color: var(--text-main);
+    }
+
+    .menu-list__weight {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .menu-list__badge {
+      font-size: 0.75rem;
+      font-weight: 500;
+      color: var(--accent);
+      background: rgba(168, 93, 52, 0.1);
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    .menu-list__price {
+      font-weight: 600;
+      font-size: 1rem;
+      color: var(--accent);
+      white-space: nowrap;
+    }
+
+    .menu-list__variants {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      gap: 8px;
+    }
+
+    .menu-list__variant {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 6px;
+      padding: 3px 10px;
+      background: var(--bg-main);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      font-size: 0.9rem;
+      white-space: nowrap;
+    }
+
+    .menu-list__variant-weight {
+      color: var(--text-muted);
+      font-size: 0.82rem;
+    }
+
+    .menu-list__variant-price {
+      font-weight: 600;
+      color: var(--accent);
+    }
+
+    .menu-list__desc {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      margin-top: 4px;
+    }
+
+    .menu-list__empty {
+      text-align: center;
+      padding: 36px 16px;
+      color: var(--text-muted);
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+    }
+
+    /* Галерея */
+    .gallery__grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+
+    .gallery__item {
+      width: 100%;
+      height: 260px;
+      object-fit: cover;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      cursor: zoom-in;
+      transition: transform 0.25s ease;
+    }
+
+    .gallery__item:hover {
+      transform: scale(1.02);
+    }
+
+    /* Контакты */
+    .contacts__grid {
+      display: grid;
+      grid-template-columns: 1fr 1.3fr;
+      gap: 40px;
+      align-items: stretch;
+    }
+
+    .contacts__info h2 {
+      font-size: 2rem;
+      margin-bottom: 24px;
+    }
+
+    .contacts__block {
+      margin-bottom: 20px;
+    }
+
+    .contacts__block h3 {
+      font-size: 1.1rem;
+      margin-bottom: 4px;
+      color: var(--accent);
+    }
+
+    .contacts__block a {
+      color: var(--text-main);
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    .contacts__block a:hover {
+      color: var(--accent);
+    }
+
+    .copy-phone {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 6px 12px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      color: var(--text-main);
+      font-family: 'Inter', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .copy-phone:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .copy-phone__status {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--accent);
+      background: rgba(168, 93, 52, 0.12);
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    .copy-phone.copied {
+      border-color: var(--accent);
+      background: rgba(168, 93, 52, 0.08);
+    }
+
+    .contacts__socials {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-top: 6px;
+    }
+
+    .contacts__map {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .contacts__map iframe {
+      width: 100%;
+      flex: 1 1 auto;
+      min-height: 340px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+    }
+
+    .contacts__map-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .contacts__map-link {
+      color: var(--accent);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 500;
+    }
+
+    .contacts__map-link:hover {
+      text-decoration: underline;
+    }
+
+    /* Подвал */
+    .footer {
+      background: var(--bg-dark);
+      color: #d6ccc2;
+      padding: 28px 0;
+      font-size: 0.9rem;
+    }
+
+    .footer__inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .footer__socials {
+      display: flex;
+      gap: 20px;
+    }
+
+    .footer__socials a {
+      color: #d6ccc2;
+      text-decoration: none;
+    }
+
+    .footer__socials a:hover {
+      color: #fff;
+    }
+
+    /* Лайтбокс */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.85);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      z-index: 999;
+    }
+
+    .lightbox.open {
+      display: flex;
+    }
+
+    .lightbox img {
+      max-height: 88vh;
+      border-radius: 8px;
+    }
+
+    .lightbox__close {
+      position: absolute;
+      top: 20px;
+      right: 28px;
+      background: none;
+      border: none;
+      color: #fff;
+      font-size: 2.5rem;
+      cursor: pointer;
+    }
+
+    @media (max-width: 900px) {
+      .about__grid,
+      .contacts__grid {
+        grid-template-columns: 1fr;
+      }
+      .gallery__grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .nav {
+        display: none;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .menu-list__thumb {
+        width: 56px;
+        height: 56px;
+      }
+      .menu-list__row {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 6px;
+      }
+      .menu-list__variants {
+        justify-content: flex-start;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Навигация -->
+  <header class="header">
+    <div class="container header__inner">
+      <a href="#" class="logo"><img src="img/logo.png" alt="NAUAT - RESTAURANT & COFFEE" class="logo__img"></a>
+
+      <nav class="nav">
+        <a href="#about">О нас</a>
+        <button type="button" class="nav__menu-trigger" data-open-menu>Меню</button>
+        <a href="#gallery">Атмосфера</a>
+        <a href="#contacts">Контакты</a>
+      </nav>
+
+      <button type="button" class="btn btn--outline" data-open-menu>Открыть меню</button>
+    </div>
+  </header>
+
+  <!-- Первый экран -->
+  <section class="hero">
+    <div class="container hero__content">
+      <h1>NAUAT - LUXURY KITCHEN & COFFEE</h1>
+      <div class="hero__actions">
+        <button type="button" class="btn btn--primary" data-open-menu>Смотреть меню</button>
+        <a href="#contacts" class="btn btn--secondary">Как добраться</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- О ресторане / кафе -->
+  <section id="about" class="section about">
+    <div class="container about__grid">
+      <div class="about__text">
+        <h2>Главные особенности</h2>
+        <ul class="about__features">
+          <li> 🍽 Авторская кухня</li>
+          <li> ☕️ Ароматный кофе и десерты</li>
+          <li> ✨ Уютная атмосфера для ваших встреч</li>
+        </ul>
+      </div>
+      <div class="about__image">
+        <img src="https://instagram.fkgf2-1.fna.fbcdn.net/v/t51.82787-15/657748476_18164768734423567_4021530998129778750_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=109&_nc_map=urlgen_bucketless&ig_cache_key=MzQ0Njg3MDQzMzA5MTI0NTU5Nw%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHMuMTQ0MC5zZHIucmVndWxhcl9waG90by5DMyJ9&_nc_ohc=m5muobhQsrwQ7kNvwFVrUsZ&_nc_oc=Adp3vo7nF1K4qZMyLxwDkQYvNaMtqdZkCK5nJvlS-Xw3zJK3WXvI-x0s6IZww28vjVpFuvPLk4QueqmL8UtavAMz&_nc_ad=z-m&_nc_cid=0&_nc_zt=23&_nc_ht=instagram.fkgf2-1.fna&_nc_gid=J_Tw1mLomP_sa6oEsW9-tA&_nc_ss=7a32e&_nc_ct=RQosPBUIFQIlBAAAAA&oh=00_AQRjUFOlINRJPF2mNxFtV46UFICfFRQM86TSJi11E7uCgA&oe=6B0B38DB" alt="Интерьер NAUAT">
+      </div>
+    </div>
+  </section>
+
+  <!-- Блок вызова окна меню на странице -->
+  <section class="section menu-cta">
+    <div class="container">
+      <div class="menu-cta__box">
+        <h2>Меню</h2>
+        <button type="button" class="btn btn--primary" data-open-menu>Открыть меню</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Фотогалерея -->
+  <section id="gallery" class="section gallery">
+    <div class="container">
+      <div class="section__header">
+        <h2>Атмосфера и детали</h2>
+        <p>Уютная атмосфера и вкусные блюда</p>
+      </div>
+      <div class="gallery__grid">
+        <img src="https://i9.photo.2gis.com/photo-gallery/f22e557d-113b-4fa3-a7c8-2a2671fc3270_328x170.jpg" alt="Кухня" class="gallery__item">
+        <img src="https://instagram.fkgf2-1.fna.fbcdn.net/v/t51.82787-15/655932134_18106554011499104_8285357657842004910_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=100&_nc_map=urlgen_bucketless&ig_cache_key=MzQ0Njg3MDQzMjk5ODc4NTk0NA%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHMuMTQ0MC5zZHIucmVndWxhcl9waG90by5DMyJ9&_nc_ohc=XfrGasB-tC4Q7kNvwEUryJg&_nc_oc=AdoU3XT2Wvp-paGwoVz-FSpjbHI64xxYEx4wpbjeX45ixOE1UPsnZLWfo-cSHpx-bAMRHl97Iu9An2auYLNt_AV0&_nc_ad=z-m&_nc_cid=0&_nc_zt=23&_nc_ht=instagram.fkgf2-1.fna&_nc_gid=J_Tw1mLomP_sa6oEsW9-tA&_nc_ss=7a32e&_nc_ct=RQosPBUIFQIlBAAAAA&oh=00_AQSRUcY-WfgWj3uqdSEUmnBvwbOHFiBlr5ZHERkKTGCjVQ&oe=6B0B3C57" alt="Атмосфера 2" class="gallery__item">
+        <img src="https://instagram.fkgf2-1.fna.fbcdn.net/v/t51.82787-15/656217380_18075169052164755_8603857542843565560_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=106&_nc_map=urlgen_bucketless&ig_cache_key=MzQ0Njg3MDQzMjk5ODc1OTUxNg%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHMuMTQ0MC5zZHIucmVndWxhcl9waG90by5DMyJ9&_nc_ohc=44PZfQPPzkIQ7kNvwGG92Ab&_nc_oc=AdogABOOnlTSdQ_qzkvu9XgtR7WYDtIE-QQO1PhNePUO5gWSBNo7AAXEeoCSzN5ZwAJXyWl-r3pGQlSljgC2lkDl&_nc_ad=z-m&_nc_cid=0&_nc_zt=23&_nc_ht=instagram.fkgf2-1.fna&_nc_gid=J_Tw1mLomP_sa6oEsW9-tA&_nc_ss=7a32e&_nc_ct=RQosPBUIFQIlBAAAAA&oh=00_AQQD8kQgwRxutupLdGBNq6Op_sNqNkXWCM0D8Z6zLjVEhw&oe=6B0B1E3E" alt="Атмосфера 3" class="gallery__item">
+        <img src="https://instagram.fkgf2-1.fna.fbcdn.net/v/t51.82787-15/657748476_18164768734423567_4021530998129778750_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=109&_nc_map=urlgen_bucketless&ig_cache_key=MzQ0Njg3MDQzMzA5MTI0NTU5Nw%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHMuMTQ0MC5zZHIucmVndWxhcl9waG90by5DMyJ9&_nc_ohc=m5muobhQsrwQ7kNvwFVrUsZ&_nc_oc=Adp3vo7nF1K4qZMyLxwDkQYvNaMtqdZkCK5nJvlS-Xw3zJK3WXvI-x0s6IZww28vjVpFuvPLk4QueqmL8UtavAMz&_nc_ad=z-m&_nc_cid=0&_nc_zt=23&_nc_ht=instagram.fkgf2-1.fna&_nc_gid=J_Tw1mLomP_sa6oEsW9-tA&_nc_ss=7a32e&_nc_ct=RQosPBUIFQIlBAAAAA&oh=00_AQRjUFOlINRJPF2mNxFtV46UFICfFRQM86TSJi11E7uCgA&oe=6B0B38DB" alt="Атмосфера 4" class="gallery__item">
+      </div>
+    </div>
+  </section>
+
+  <!-- Контакты, адрес и соцсети -->
+  <section id="contacts" class="section contacts">
+    <div class="container contacts__grid">
+      <div class="contacts__info">
+        <h2>Контакты и адрес</h2>
+
+        <div class="contacts__block">
+          <h3>Адрес</h3>
+          <p>Жезказган, ул. Гарышкерлер, 26</p>
+        </div>
+
+        <div class="contacts__block">
+          <h3>Режим работы</h3>
+          <p>Ежедневно: 11:00 – 00:00</p>
+        </div>
+
+        <div class="contacts__block">
+          <h3>Телефон</h3>
+          <p>
+            <button
+              type="button"
+              class="copy-phone"
+              data-phone="+77476101167"
+              title="Нажмите, чтобы скопировать номер">
+              <span class="copy-phone__number">+7 (747) 610-11-67</span>
+              <span class="copy-phone__status">Скопировать</span>
+            </button>
+          </p>
+        </div>
+
+        <div class="contacts__block">
+          <h3>Соцсети</h3>
+          <div class="contacts__socials">
+            <a href="https://instagram.com/nauat_zhezkazgan" target="_blank" rel="noopener">Instagram</a>
+            <a href="https://wa.me/77476101167" target="_blank" rel="noopener">WhatsApp</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="contacts__map">
+        <iframe
+          src="https://www.openstreetmap.org/export/embed.html?bbox=67.695291%2C47.792400%2C67.719291%2C47.808400&layer=mapnik&marker=47.800400%2C67.707291"
+          title="Карта местоположения"
+          loading="lazy">
+        </iframe>
+        <div class="contacts__map-actions">
+          <a
+            href="https://go.2gis.com/UOSrh"
+            target="_blank"
+            rel="noopener"
+            class="contacts__map-link">
+            2GIS
+          </a>
+
+          <a
+            href="https://2gis.kz/zhezkazgan/directions/points/%7C67.707248%2C47.800327%3B70000001114725294?m=67.707213%2C47.800439%2F18.58%2Fp%2F0.89%2Fr%2F1.14"
+            target="_blank"
+            rel="noopener"
+            class="contacts__map-link">
+            Маршрут
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <p>© 2026 NAUAT</p>
+      <div class="footer__socials">
+        <a href="https://instagram.com/nauat_zhezkazgan" target="_blank" rel="noopener">Instagram</a>
+        <a href="https://wa.me/77476101167" target="_blank" rel="noopener">WhatsApp</a>
+      </div>
+    </div>
+  </footer>
+
+  <div id="menu-drawer-backdrop" class="menu-drawer-backdrop" aria-hidden="true">
+    <div class="menu-drawer" role="dialog" aria-modal="true" aria-labelledby="menu-drawer-title">
+      <div class="menu-drawer__header">
+        <h2 id="menu-drawer-title">Меню — NAUAT</h2>
+        <button type="button" id="menu-drawer-close" class="menu-drawer__close" aria-label="Закрыть меню">&times;</button>
+      </div>
+
+      <div class="menu-drawer__toolbar">
+        <div id="menu-category-tabs" class="menu-drawer__tabs"></div>
+        <input type="search" id="menu-search-input" class="menu-drawer__search" placeholder="Поиск по блюдам...">
+      </div>
+
+      <div id="menu-drawer-body" class="menu-drawer__body"></div>
+    </div>
+  </div>
+
+  <div id="lightbox" class="lightbox" aria-hidden="true">
+    <button type="button" id="lightbox-close" class="lightbox__close" aria-label="Закрыть фото">&times;</button>
+    <img id="lightbox-img" src="" alt="Увеличенное фото">
+  </div>
+
+  <script>
+    window.MENU_DATA = {
+      currency: "₸",
+      items: [
+        {
+          id: 1,
+          category: "Завтраки",
+          name: "Каша манная с джемом",
+          price: 990,
+          badge: "",
+          image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSFa8YIguUMh3-5j0_kvcTZCbCmQzd4DKO4Zd9hvLykvw&s=10"
+        },
+        {
+          id: 2,
+          category: "Завтраки",
+          name: "Каша рисовая с бананом",
+          price: 990,
+          badge: "Обслуживание 10%",
+          image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRyZXjhjoTvK4UVCeyF83USkOkEU0_CqnqQYWRnfW-WK3UPHwxG_zojzm2S&s=10"
+        },
+        {
+          id: 3,
+          category: "Завтраки",
+          name: "Каша овсяная с сухофруктами",
+          price: 990,
+          badge: "Обслуживание 10%",
+          image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR87DQSpE6vrcwP7hHSq84Rvu-JjARg19b1p3D9gxPqow&s=10"
+        },
+        {
+          id: 4,
+          category: "Завтраки",
+          name: "Английский завтрак",
+          price: 1700,
+          badge: "",
+          image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSvcJU90aD5-FjqWvFrr_xtYYnesBFA9fW6cK4Op7zw3w&s=10"
+        },
+        {
+          id: 5,
+          category: "Завтраки",
+          name: "Шакшука классическая",
+          price: 1790,
+          badge: "Обслуживание 10%",
+          image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcThQzX1h5yKunXl8sA2pUfMrCU17zU9U7IFF5Xt_c2AgQ&s=10"
+        },
+        {
+          id: 6,
+          category: "Завтраки",
+          name: "Омлет с сыром",
+          price: 1750,
+          badge: "",
+          image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQRdSoimmDc4BZ6OtOW0MB-LlGW_8iYkkk8jcF8TbdToA&s=10"
+        },
+        {
+          id: 7,
+          category: "Завтраки",
+          name: "Крок Мадам",
+          price: 1800,
+          badge: "",
+          image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTWNPP-yWif6ExL8hfPIeMmXhH2h45iSSl6uPKXPy9paA&s=10"
+        },
+        {
+          id: 8,
+          category: "Салаты",
+          name: "Цезарь с курицей",
+          description: "айсберг, черри, куриное филе, яйцо перепелиное, сухарики, сыр пармезан, соус \"Цезарь\"",
+          price: 2790,
+          badge: "Обслуживание 10%",
+          image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRsoVWeUDfqkj5TQ2qjcjDyggGjOQX8k6AjBrcaVBYMHQ&s=10"
+        },
+        {
+          id: 9,
+          category: "Салаты",
+          name: "Руккола с креветками",
+          description: "руккола, авокадо, креветки тигровые, кедровых орех, черри, сыр пармезан, соус песто",
+          price: 3190,
+          badge: "",
+          image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS4PV5G2L85fgNzniVdRXh5ngPUwCaF-w97kevtXFpi_A&s=10"
+        },
+        {
+          id: 10,
+          category: "Салаты",
+          name: "Греческий салат с сыром фета",
+          description: "огурцы, томат, сладкий перец, лук шалот, микс салата, сыр фета, маслины, лимонный сок, масло оливковое",
+          price: 2650,
+          badge: "",
+          image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSYI3Vtq3SM15_z6NQbLg9wT_zCghYKHEqElCZIn8-3DA&s=10"
+        },
+        {
+          id: 11,
+          category: "Салаты",
+          name: "Хрустящие баклажаны классические",
+          description: "баклажаны, микс салата, творожный сыр, черри, кисло-сладкий соус",
+          price: 2690,
+          badge: "Обслуживание 10%",
+          image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR5D0NRTef1L9T677P0ggXkzZiAFYj6i1hi4w7xXofAXw&s=10"
+        },
+        {
+          id: 12,
+          category: "Салаты",
+          name: "Хрустящие баклажаны с соусом мухамара",
+          description: "баклажаны, томат, копчёная говядина, кинза, кисло-сладкий соус, соус мухамара",
+          price: 3190,
+          badge: "",
+          image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSoLLsurmP-5gqH9YVgYqb3VdbFjP0jmjtWMEWzx6sV6w&s=10"
+        },
+        {
+          id: 13,
+          category: "Салаты",
+          name: "Тёплый салат в устричном соусе",
+          description: "мясо телятины, болгарский перец, лук шалот, шампиньоны, черри, руккола, соевый устричный соус",
+          price: 3190,
+          badge: "Обслуживание 10%",
+          image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTgnHnSZxgrhbVAWK5LOmV3OkJEQX3WQ9VZkP7jzg9j4Q&s=10"
+        },
+        {
+          id: 14,
+          category: "Салаты",
+          name: "Микс салата с сыром лабне",
+          description: "микс салата, брокколи, черри, сыр лабне, томат, соус песто, мясо телятины",
+          price: 2990,
+          badge: "",
+          image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTur8Poo8cAE5LNf_IwGk_c1T1HFPiZF0c1qEKR7Rs_Qw&s=10"
+        },
+        {
+          id: 15,
+          category: "Салаты",
+          name: "Салат со свекольным муссом",
+          description: "микс салата, мусс из свеклы",
+          price: 3100,
+          badge: "Обслуживание 10%",
+          image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS44HXj0YhX8AF2c9CNpAyWRlTZkZaxFEGoKw5JSftwWg&s=10"
+        },
+        {
+          id: 16,
+          category: "Салаты",
+          name: "Фирменный салат NAUAT",
+          description: "сухофрукты, микс салата, медальоны, фирменный соус",
+          price: 2800,
+          badge: "Обслуживание 10%",
+          image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQq4vW_lAyQaoUZ8FCjYjz8O3uVtU2RttrC9DxzLM-FZw&s=10"
+        },
+        {
+          id: 17,
+          category: "Салаты",
+          name: "Салат с грибами опятами",
+          description: "яйцо, куриное филе, филе говядины, солёные огурцы, лук шалот, майонез, грибы опята, укроп",
+          price: 2650,
+          badge: "Обслуживание 10%",
+          image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSm2w5vuBvc5UtsgK6LBwHplh9WAuxYUvzGRoceRjjuEQ&s=10"
+        },
+        {
+          id: 18,
+          category: "Закуски",
+          name: "Капрезе с моцареллой Galbani",
+          price: 3190,
+          badge: "Обслуживание 10%",
+          image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTx-Du9aTA5oHJo_Tpna8L_eZy-1_JqWBuSC7oF-yRDIQ&s=10"
+        },
+        {
+          id: 19,
+          category: "Закуски",
+          name: "Креветки в кисло-сладком соусе",
+          price: 3590,
+          badge: "Обслуживание 10%",
+          image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR23UgfwEjOZyI2BoLIGmyKSaUcb3sB3koWdATc0_pKLA&s=10"
+        },
+        {
+          id: 20,
+          category: "Закуски",
+          name: "Эноки в остро-сладком соусе",
+          price: 2590,
+          badge: "Обслуживание 10%",
+          image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSDIyYWwX7XNGIF6hKOEUwMyjRRzyTorVhufHNwnsUGEQ&s=10"
+        },
+        {
+          id: 21,
+          category: "Закуски",
+          name: "Крылышки с соусом барбекю",
+          price: 2890,
+          badge: "",
+          image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ81W_kWQnnIkiJ4oozdQM2rp8R36ASFW9ndRizQoME_w&s=10"
+        },
+        {
+          id: 22,
+          category: "Первые блюда",
+          name: "Чечевичный крем-суп",
+          price: 1750,
+          badge: "Обслуживание 10%",
+          image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQa0BZyzNgQLB8gQ2nphs4rhmOks_lG_KNvuxtmG_h4iw&s=10"
+        },
+        {
+          id: 23,
+          category: "Первые блюда",
+          name: "Домашние пельмени",
+          price: 1700,
+          badge: "",
+          image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTrhUFjV1NjGSKurbrbEv7HyUsAZtyeZct8NO8MSWkuKg&s=10"
+        },
+        {
+          id: 24,
+          category: "Первые блюда",
+          name: "Том ям с морепродуктами",
+          price: 4200,
+          badge: "",
+          image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS2u0UlxlINPpQlvdSigWSrCAUNWdKZgd8NnodUzFhccA&s"
+        },
+        {
+          id: 25,
+          category: "Первые блюда",
+          name: "Окрошка",
+          price: 1650,
+          badge: "",
+          image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQFqSwb8jXn7O1gRfSAno6cFbT632ienst2H5goPpv8_g&s=10"
+        },
+        {
+          id: 26,
+          category: "Первые блюда",
+          name: "Нарын",
+          price: 1600,
+          badge: "",
+          image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR3n9SYCY1thDA5pueDBNSxdGliEbyA-aTlNYpZhnLDlg&s=10"
+        },
+        {
+          id: 27,
+          category: "Первые блюда",
+          name: "Ноқат сорпа",
+          price: 1800,
+          badge: "",
+          image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ817rq45L3Uhw7oOQ6Brpi1-7IRMtBA8a0GIGk39sABg&s=10"
+        },
+        {
+          id: 28,
+          category: "Первые блюда",
+          name: "Кукси",
+          price: 1700,
+          badge: "",
+          image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRFqK3IJDaoX2Z-CotIMvfWLYVwHQyf8LSZPaLwRiabpQ&s=10"
+        },
+        {
+          id: 29,
+          category: "Первые блюда",
+          name: "Рамен с мясом",
+          price: 3250,
+          badge: "",
+          image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQxDWK2J7quajgfrmuk3YIEVNnwubDRgwfKAz0HyFgG6w&s=10"
+        },
+        {
+          id: 30,
+          category: "Первые блюда",
+          name: "Рамен с курицей",
+          price: 2900,
+          badge: "",
+          image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQbz0V1mce-VPVmFt75XanAXAGxlVw7tuWpgIbuiI9ieg&s=10"
+        },
+        {
+          id: 31,
+          category: "Первые блюда",
+          name: "Сливочный рамен",
+          price: 3100,
+          badge: "Обслуживание 10%",
+          image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcToWd9smYfSSSIhnb3JmpdMRrrW3vmZ_v3wAC4mZkqt9A&s"
+        },
+        {
+          id: 32,
+          category: "Первые блюда",
+          name: "Шурпа из говядины",
+          price: 1900,
+          badge: "",
+          image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQRW0GCtvmnWvu4yCQhQhXtRRstaLo8BepO14CU_aGCPA&s=10"
+        },
+        {
+          id: 33,
+          category: "Первые блюда",
+          name: "Солянка сборная",
+          price: 2500,
+          badge: "",
+          image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTsshlWDl-cZJ4PYBm8MRE3q-1r7WKFwqA85NVVNIbPVQ&s=10"
+        },
+        {
+          id: 34,
+          category: "Первые блюда",
+          name: "Суп с фрикадельками",
+          price: 1750,
+          badge: "",
+          image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTgCRDRfpYQwOnmskjSZ4EgU2tenAUhm3-ARL0d2Qu2ZA&s=10"
+        },
+        {
+          id: 35,
+          category: "Первые блюда",
+          name: "Том ям с креветками",
+          price: 3350,
+          badge: "Обслуживание 10%",
+          image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT6DT3KqyKYt3LWaGHZdw8e0cNKHmJksiUcpAx_Mcjerw&s"
+        },
+        {
+          id: 36,
+          category: "Европейские вторые блюда",
+          name: "Жареный рамен",
+          price: 4100,
+          badge: "",
+          image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTn0pizZyPMFZMYFzMFjjxVDgnbMqqJoTajkrMcRLooKw&s=10"
+        },
+        {
+          id: 37,
+          category: "Европейские вторые блюда",
+          name: "Телятина по-тайски на жаровне",
+          price: 4100,
+          badge: "Обслуживание 10%",
+          image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRHUHwDYoBzFt-NRp85-MaViGaz59Md68uHEtTC3yR9xw&s=10"
+        },
+        {
+          id: 38,
+          category: "Европейские вторые блюда",
+          name: "Цюрих из телятины",
+          price: 4350,
+          badge: "",
+          image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQC-O4U_DRJzMQ5zaIcNu3prebB6-SwB_1eN_qhs8-6qA&s=10"
+        },
+        {
+          id: 39,
+          category: "Европейские вторые блюда",
+          name: "Медальоны с рисом ризотто",
+          price: 5890,
+          badge: "Обслуживание 10%",
+          image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTGW8LvjVkN9bngsHXhfDcLlc6vaJJREGv8-YxEosqAfQ&s=10"
+        },
+        {
+          id: 40,
+          category: "Европейские вторые блюда",
+          name: "Куриное филе в сливочном соусе",
+          price: 2890,
+          badge: "Обслуживание 10%",
+          image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSE0M8ok7jNKuWusiW2W2qOPvJ3KRoO06Ql_5XN9rZveQ&s=10"
+        },
+        {
+          id: 41,
+          category: "Европейские вторые блюда",
+          name: "Запечённое куриное филе с соусом мухамара",
+          price: 3750,
+          badge: "Обслуживание 10%",
+          image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSquw4eX4tACb4mBoIIFFDZrDcowsbLT6ZdgcKcWGEygA&s=10"
+        },
+        {
+          id: 42,
+          category: "Национальные вторые блюда",
+          name: "Бешбармак классический",
+          price: 3590,
+          badge: "Обслуживание 10%",
+          image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRJTgTcw1KZnxmGW0bCDvOLAmCvWmtDDZz-DjevkSFwJw&s"
+        },
+        {
+          id: 43,
+          category: "Национальные вторые блюда",
+          name: "Бешбармак с копчёной казы",
+          price: 3790,
+          badge: "",
+          image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQezajuGjINNKbWDNzdlIw15HfotB9ZMWS6yEqbXRaX5Q&s=10"
+        },
+        {
+          id: 44,
+          category: "Национальные вторые блюда",
+          name: "Авторский куырдак",
+          price: 4290,
+          badge: "",
+          image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSDRlUUpgXKaorGMZnzdPo23TtIhKvP9OCM_mrEz9Z38A&s=10"
+        },
+        {
+          id: 45,
+          category: "Национальные вторые блюда",
+          name: "Плов",
+          price: 2300,
+          badge: "",
+          image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSzG8wALKazCFYAffrBUvbQzJNxWiuocfz361Hj5B9VKQ&s=10"
+        },
+        {
+          id: 46,
+          category: "Национальные вторые блюда",
+          name: "Манты",
+          price: 2400,
+          badge: "",
+          image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRL-wXWyD9et3oXhcWEjRRIxPNBLzOCLHrfOQE6IhUvmg&s=10"
+        },
+        {
+          id: 47,
+          category: "Национальные вторые блюда",
+          name: "Жареные манты",
+          price: 2400,
+          badge: "",
+          image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRPL66lXdg9pAxxjE5NfzWDwd8iCAypdAm3IoYRdvw4CA&s=10"
+        },
+        {
+          id: 48,
+          category: "Национальные вторые блюда",
+          name: "Гуйру лагман",
+          price: 2690,
+          badge: "",
+          image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQIdvGvNLSCNji0Dbar8hBbE9slKHbklHsMXZPoJPn1Bg&s=10"
+        },
+        {
+          id: 49,
+          category: "Национальные вторые блюда",
+          name: "Цомян лагман",
+          price: 2790,
+          badge: "Обслуживание 10%",
+          image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT_LfYNEemHmt6xnfpFIsUdqKObxTiJ0zod3a6qnbexfw&s=10"
+        },
+        {
+          id: 50,
+          category: "Национальные вторые блюда",
+          name: "Фри с мясом",
+          price: 2690,
+          badge: "",
+          image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSCz2y_ez4z-dAtnlelGgzpg7vbarP6FdIhmP5gCvTZLA&s"
+        },
+        {
+          id: 51,
+          category: "Национальные вторые блюда",
+          name: "Казан кебаб из баранины",
+          price: 3500,
+          badge: "",
+          image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS0SYuEoehjJYxWH0qmj4lzHMkp0QGprOPjQuV0SqhzoQ&s=10"
+        },
+        {
+          id: 52,
+          category: "Национальные вторые блюда",
+          name: "Жареный сазан",
+          price: 3500,
+          badge: "",
+          image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRLNnIWQZCAZW4N4bqJpzDFPMdkbJSotgLjVjO1pAhwSw&s=10"
+        },
+        {
+          id: 53,
+          category: "Национальные вторые блюда",
+          name: "Куырдак говядина",
+          price: 3550,
+          badge: "",
+          image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRsSqax0iAzqMba8BMLAodpKmMqQYpw-gvqx4cyF7DqrQ&s=10"
+        },
+        {
+          id: 54,
+          category: "Национальные вторые блюда",
+          name: "Куырдак баранина",
+          price: 3550,
+          badge: "",
+          image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTBJn1kr1dsdVncblmg8aTw52onMQQ8xtAfYRga5sCcoQ&s=10"
+        },
+        {
+          id: 55,
+          category: "Национальные вторые блюда",
+          name: "Куырдак конина",
+          price: 4100,
+          badge: "",
+          image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRNprR4zFR4EOIkGLiSU4Swv7OCEQNVFHtDaYGM3hANzg&s=10"
+        },
+        {
+          id: 56,
+          category: "Блюда на гриле",
+          name: "Рибай-стейк из говядины",
+          price: 6750,
+          badge: "",
+          image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT00Z0RQGeMmEZvX_DioK9QoZy_tw0OUpHPvlXklFSLEg&s"
+        },
+        {
+          id: 57,
+          category: "Блюда на гриле",
+          name: "Рибай из конины",
+          price: 6850,
+          badge: "",
+          image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSjvSpGTf_jATBvBInljwbjgTA5O9zMR7fffI_EVRZEPw&s=10"
+        },
+        {
+          id: 58,
+          category: "Блюда на гриле",
+          name: "Тибон-стейк",
+          price: 6750,
+          badge: "",
+          image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQr1RISTmp2teTMhcxhW9-IXw-N3UfSzqzPp5xrtQesAA&s=10"
+        },
+        {
+          id: 59,
+          category: "Блюда на гриле",
+          name: "Нью-Йорк стейк",
+          price: 6350,
+          badge: "",
+          image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS8bEr-C-_i_ry9J6w9n6Y2TuLLs698SemkoYHXeo5Zyw&s=10"
+        },
+        {
+          id: 60,
+          category: "Блюда на гриле",
+          name: "Цыплёнок на гриле",
+          price: 4690,
+          badge: "Обслуживание 10%",
+          image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQBwDmv3K-CDcARHZaWNViNM96vK_5QEWPQy_O6Hq0CwQ&s=10"
+        },
+        {
+          id: 61,
+          category: "Блюда на гриле",
+          name: "Жаровня из говядины",
+          price: 3200,
+          badge: "",
+          image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQGdsQy55BFV9BAryIUUU3k_zGENarf-E1M-oYZLeqrtw&s=10"
+        },
+        {
+          id: 62,
+          category: "Блюда на гриле",
+          name: "Жаровня из курицы",
+          price: 2900,
+          badge: "",
+          image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQHidGg_xgpPQIEKrpvcCZC6gVHkWuPpva-KYFN8wmmiQ&s=10"
+        },
+        {
+          id: 63,
+          category: "Пасты",
+          name: "Фетучини Альфредо",
+          price: 3100,
+          badge: "Обслуживание 10%",
+          image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSYV7XX0t2YsIhvDbNJy1KSQTOVzasC1yOZNSyK9HNAFA&s=10"
+        },
+        {
+          id: 64,
+          category: "Пасты",
+          name: "Спагетти Болоньезе",
+          price: 3300,
+          badge: "",
+          image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQr6z7m3fcTkZjsJCF5eixv5XxOrrlZVY9PqSiLkXk0ew&s=10"
+        },
+        {
+          id: 65,
+          category: "Пасты",
+          name: "Фарфалле с морепродуктами",
+          price: 3850,
+          badge: "Обслуживание 10%",
+          image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTHiQGsOKkViVpm-ajNKFpTo0hDXbAKfn7eiZKaujI1vg&s=10"
+        },
+        {
+          id: 66,
+          category: "Пиццы",
+          name: "Маргарита",
+          price: 2750,
+          badge: "",
+          image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ7waZpTol3rzQPrxERlYbwXBlFwFVjtrXIxB4-yyPOmQ&s=10"
+        },
+        {
+          id: 67,
+          category: "Пиццы",
+          name: "Пепперони",
+          price: 3100,
+          badge: "Обслуживание 10%",
+          image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQejA0b-2UlzRg-v3TZ4XVPOSdMp9l07PbePDnwez_1Fg&s=10"
+        },
+        {
+          id: 68,
+          category: "Пиццы",
+          name: "Альфредо",
+          price: 3300,
+          badge: "",
+          image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTWFogPBjRCAxTmGNCevafWVtfkD2pMhmQt9AmOtaBv4w&s=10"
+        },
+        {
+          id: 69,
+          category: "Пиццы",
+          name: "Барбекю",
+          price: 3550,
+          badge: "",
+          image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRMyn27UAc_kFqVyMXkzXTmGB2C0rNY3QePIdIxeaochg&s"
+        },
+        {
+          id: 70,
+          category: "Пиццы",
+          name: "Пицца с сыром Galbani",
+          price: 3250,
+          badge: "",
+          image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRm4G0mt5QZU8w33Ot-0nzBRTaQ6HR8hvdtongs8ypJ2w&s=10"
+        },
+        {
+          id: 71,
+          category: "Пиццы",
+          name: "Хачапури по-мегрельски",
+          price: 3150,
+          badge: "Обслуживание 10%",
+          image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSEXMoIxOR7182CDrXTj5vF5tYeErMW6-Rbd76BL70UDg&s=10"
+        },
+        {
+          id: 72,
+          category: "Пиццы",
+          name: "Хачапури по-аджарски",
+          price: 3250,
+          badge: "",
+          image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTQ4SPqoMADSSOnkzypO7nOrf76QMc6VWv2w1M_v2HUUA&s=10"
+        },
+        {
+          id: 73,
+          category: "Хлебобулочные изделия",
+          name: "Хлебная корзина",
+          price: 1450,
+          badge: "",
+          image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR4AnGjhyMR7MVxd1K_J27ElEDvbGJo-SKuBgxWNxpD7w&s=10"
+        },
+        {
+          id: 74,
+          category: "Хлебобулочные изделия",
+          name: "Лепёшка",
+          price: 350,
+          badge: "",
+          image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR4JQRFMDoFZC-EFDdhjXkAyU56D41gQ00wXG9NaWC5Ig&s=10"
+        },
+        {
+          id: 75,
+          category: "Хлебобулочные изделия",
+          name: "Баурсак",
+          price: 1200,
+          badge: "",
+          image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSGCYLoY4yOvuutT16J-0o06Ep126DEeATo4qg47vPAXQ&s=10"
+        },
+        {
+          id: 76,
+          category: "Хлебобулочные изделия",
+          name: "Чесночный хлеб",
+          price: 750,
+          badge: "Обслуживание 10%",
+          image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSuaGVraNkISiEoIKEE3AEs5jnES4oIG08CoZdysVa9qw&s=10"
+        },
+        {
+          id: 77,
+          category: "Хлебобулочные изделия",
+          name: "Чебуреки (6 шт)",
+          price: 1500,
+          badge: "",
+          image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSG2o4IkFG5RePI0XZ4GHG3Fm-SXxqN9lLaiccN5ryK6g&s=10"
+        },
+        {
+          id: 78,
+          category: "Хлебобулочные изделия",
+          name: "Чизбургер",
+          price: 1650,
+          badge: "",
+          image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQBVOs_GBJmb1OYJAfwYLxdFrDHz__jTpAgWwZf3GaMkg&s=10"
+        },
+        {
+          id: 79,
+          category: "Хлебобулочные изделия",
+          name: "Чикенбургер",
+          price: 1500,
+          badge: "Обслуживание 10%",
+          image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRDVps_Sy-EGjEutb3hBjkYFhpBSLrOm_pd6QZ-E1c1iA&s=10"
+        },
+        {
+          id: 80,
+          category: "Хлебобулочные изделия",
+          name: "Биг бургер",
+          price: 1950,
+          badge: "Обслуживание 10%",
+          image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSRAzleC9xciUF6S6ljCCkJHEJsEa0UxqRhtXKHjcAQHQ&s=10"
+        },
+        {
+          id: 81,
+          category: "Гарниры",
+          name: "Овощи гриль",
+          price: 1500,
+          badge: "Обслуживание 10%",
+          image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTC8oIIStoDAjfkjlneIsguCOrVF2ch4SQDw2TLt8Dejw&s=10"
+        },
+        {
+          id: 82,
+          category: "Гарниры",
+          name: "Картофель фри",
+          price: 800,
+          badge: "",
+          image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQpqqGACPvByQ6un7Dr_IRkLDc9YaEib53OxdpYGnRz6g&s=10"
+        },
+        {
+          id: 83,
+          category: "Гарниры",
+          name: "Наггетсы",
+          price: 1200,
+          badge: "Обслуживание 10%",
+          image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSVgiOSh-zsYjHD1S28GArtb9ehWrZkM_DQHijijVbTCQ&s=10"
+        },
+        {
+          id: 84,
+          category: "Гарниры",
+          name: "Картофельное пюре",
+          price: 700,
+          badge: "Обслуживание 10%",
+          image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTWZOufLBaXDZPrxYA_pKUaF8aXwkXWmUjLM5ci_2aPRA&s=10"
+        },
+        {
+          id: 85,
+          category: "Гарниры",
+          name: "Сырные палочки",
+          price: 1350,
+          badge: "Обслуживание 10%",
+          image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSzciSj88PL08P5FF0Tg2BXGYZ4fWOwUCNQQdp-qnQ8Uw&s=10"
+        },
+        {
+          id: 86,
+          category: "Гарниры",
+          name: "Припущенный рис",
+          price: 800,
+          badge: "",
+          image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRB9u1XFfh8innw3T-ZaC8LrPuK5-GfU0gy_I-KUFThxg&s=10"
+        },
+        {
+          id: 87,
+          category: "Соусы",
+          name: "Чесночный",
+          price: 450,
+          badge: "",
+          image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSXbWq9kk4RYP8cv2z_1A3qTDZXgBgVb1bStYoORKnB_w&s=10"
+        },
+        {
+          id: 88,
+          category: "Соусы",
+          name: "Кетчуп",
+          price: 250,
+          badge: "",
+          image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTBZ0GI_AqS7R07avwZYJmbBj0UxGDzsj590YozLDFQDQ&s=10"
+        },
+        {
+          id: 89,
+          category: "Соусы",
+          name: "Сырный",
+          price: 450,
+          badge: "",
+          image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSAzwjt8pqr71_TSMaEIHYqySHtft6KqAmLgTZYFOF_Tw&s=10"
+        },
+        {
+          id: 90,
+          category: "Соусы",
+          name: "Барбекю",
+          price: 450,
+          badge: "",
+          image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR_J9m0b24fIubNwS5SckJ-QQofVp-AYAS-8UD2Bx_Wuw&s=10"
+        },
+        {
+          id: 91,
+          category: "Соусы",
+          name: "Соус сальса",
+          price: 400,
+          badge: "",
+          image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRHO9In3ELNI9m7UqymIkBCuV0FbXADDH41YGzRVcHSHg&s=10"
+        },
+        {
+          id: 92,
+          category: "Соусы",
+          name: "Сметана",
+          price: 350,
+          badge: "",
+          image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQJv61PCLo-XZ8SdLc6ru6-UpPlAxVrUmj6t-kNc-vWmg&s=10"
+        },
+        {
+          id: 93,
+          category: "Соусы",
+          name: "Масло сливочное",
+          price: 250,
+          badge: "",
+          image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRfs0L1DL4j33KrU4R3WTk2Fi0YZjIFchMWaz_9UvfhUQ&s=10"
+        },
+        {
+          id: 94,
+          category: "Блюда на компанию 6-8 персон",
+          name: "Куырдак из конины",
+          price: 36000,
+          badge: "",
+          image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQquOrMAfNvjSyHwd3f02BvqZixk8P-Tyny92ccX9-Hhw&s=10"
+        },
+        {
+          id: 95,
+          category: "Блюда на компанию 6-8 персон",
+          name: "Куриный сет",
+          price: 26000,
+          badge: "",
+          image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRB2m5cBNVLCMDCTfaaIGFG_NQhCSIjrGacJnNqiZ6Upw&s=10"
+        },
+        {
+          id: 96,
+          category: "Блюда на компанию 6-8 персон",
+          name: "Гриль микс",
+          price: 29000,
+          badge: "",
+          image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTuSRsP7EgSsQfEKl5gN6ns3UBO3v0LdymbAn7p42OENQ&s=10"
+        },
+        {
+          id: 97,
+          category: "Блюда на компанию 6-8 персон",
+          name: "Бешбармак астау",
+          price: 35000,
+          badge: "",
+          image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS0Ul7YqPHT88HxmkGT7rxNQuJc9wY_xDFQ1RUf0VDNJg&s=10"
+        },
+        {
+          id: 98,
+          category: "Блюда на компанию 6-8 персон",
+          name: "Ассорти из шашлыков",
+          price: 30000,
+          badge: "",
+          image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSNDICaerABsoyeMzB6ULlWIu5yCfJQGnUbis0yzdaT_Q&s=10"
+        },
+        {
+          id: 99,
+          category: "Блюда на компанию 6-8 персон",
+          name: "Плов праздничный",
+          price: 35000,
+          badge: "",
+          image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTvYlN8f9ESvX6LRQcIj4o5SM5LPkwwS1cbJl8coPvKrw&s=10"
+        },
+        {
+          id: 100,
+          category: "Кавказские шашлыки",
+          name: "Говядина кусковая",
+          price: 2900,
+          badge: "Обслуживание 10%",
+          image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQMeew2ZDxFB8NxuqDFOtomn2aI3UwtCsfNJbxd_n1wog&s=10"
+        },
+        {
+          id: 101,
+          category: "Кавказские шашлыки",
+          name: "Баранина кусковая",
+          price: 2900,
+          badge: "",
+          image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRY7UtqTT-PUnxyHe2xSR2G9zptxMKD7royyfSeY293YQ&s=10"
+        },
+        {
+          id: 102,
+          category: "Кавказские шашлыки",
+          name: "Крылышки",
+          price: 2100,
+          badge: "",
+          image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSr84vMi4ZBbJFUy-d7h3iLOb6p02F7na42UB7M3PGU-g&s=10"
+        },
+        {
+          id: 103,
+          category: "Кавказские шашлыки",
+          name: "Люля-кебаб",
+          price: 2100,
+          badge: "Обслуживание 10%",
+          image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR16dzHPIQssIx2-ytj6L-Qnqe9VTIpcs-SC976Qo6_sw&s=10"
+        },
+        {
+          id: 104,
+          category: "Кавказские шашлыки",
+          name: "Утка",
+          price: 2800,
+          badge: "",
+          image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSiIfpN2OdPjAn9txpsPrPvGVUcHgnEv-30UXdZ0IVF5Q&s=10"
+        },
+        {
+          id: 105,
+          category: "Кавказские шашлыки",
+          name: "Окорочка",
+          price: 2000,
+          badge: "",
+          image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTSHtG5XC62k71fBhIeHuJMQ9OdkrWDt9teCTkDdMLWCw&s=10"
+        },
+        {
+          id: 106,
+          category: "Сеты",
+          name: "1 сет",
+          description: "курица в сливочном соусе, цезарь с курицей, хлеб, чай или лимонад 0.6л, десерт",
+          price: 3000,
+          badge: "",
+          image: "img/1set.png"
+        },
+        {
+          id: 107,
+          category: "Сеты",
+          name: "2 Сет",
+          description: "гуйру лагман, греческий салат, хлеб, чай или лимонад 0.6л, десерт",
+          price: 3500,
+          badge: "",
+          image: "img/2set.png"
+        },
+        {
+          id: 108,
+          category: "Сеты",
+          name: "3 Сет",
+          description: "хрустящий судак, салат \"хрустящий баклажан\", хлеб, чай или лимонад 0.6л, десерт",
+          price: 3500,
+          badge: "",
+          image: "img/3set.png"
+        },
+        {
+          id: 109,
+          category: "Кофе",
+          name: "Капучино",
+          badge: "",
+          prices: [
+            { weight: "300 мл", price: 1250 },
+            { weight: "400 мл", price: 1390 }
+          ],
+          image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQT4irxJXNq7JEAHCeGgI8LHNCOwwIwfHh7wr5icBvNtA&s=10"
+        },
+        {
+          id: 110,
+          category: "Кофе",
+          name: "Американо",
+          badge: "",
+          prices: [
+            { weight: "300 мл", price: 1300 },
+            { weight: "400 мл", price: 1450 }
+          ],
+          image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSNYwjnflYarIfoRlitbMF-ZFrtvtc9sUe1de1m6tlJcw&s=10"
+        },
+        {
+          id: 111,
+          category: "Кофе",
+          name: "Латте",
+          badge: "",
+          prices: [
+            { weight: "400 мл", price: 1290 }
+          ],
+          image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQGQP0_F9PRqpkr5FQpsIW5mRb5JuLldkZJZw3jqA4YXw&s=10"
+        },
+        {
+          id: 112,
+          category: "Кофе",
+          name: "Эспрессо",
+          badge: "",
+          prices: [
+            { weight: "200 мл", price: 900 }
+          ],
+          image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSca5DoUJjHxUN-1EMUIu5zyvrxVeuYnk4kQvW_fg9rng&s=10"
+        },
+        {
+          id: 113,
+          category: "Кофе",
+          name: "Раф",
+          badge: "",
+          prices: [
+            { weight: "300 мл", price: 1290 }
+          ],
+          image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSrXejgQaOjILXMhl6KrcXsrNdHWAkCmQOZAX8KTmA3jA&s=10"
+        },
+        {
+          id: 114,
+          category: "Кофе",
+          name: "Горячий шоколад",
+          badge: "",
+          prices: [
+            { weight: "300 мл", price: 1350 }
+          ],
+          image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRmnfoYA-QLjJA4uhdcSyCFYgYlrPoD5XH27MO1dUHpAg&s=10"
+        },
+        {
+          id: 115,
+          category: "Кофе",
+          name: "Какао с маршмеллоу",
+          badge: "",
+          prices: [
+            { weight: "300 мл", price: 1350 },
+            { weight: "400 мл", price: 1650 }
+          ],
+          image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR41ADH5OyNG3LaecCD6hd2NjP9Rgr2FycxX6ff16Y2qA&s=10"
+        },
+        {
+          id: 116,
+          category: "Кофе",
+          name: "Айс капучино",
+          badge: "",
+          prices: [
+            { weight: "300 мл", price: 1450 }
+          ],
+          image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcST7cEeFSXXwQCgqhYlQBBf-bhVdWIOvqZRHjKuFpxmIw&s=10"
+        },
+        {
+          id: 117,
+          category: "Кофе",
+          name: "Айс Латте",
+          badge: "",
+          prices: [
+            { weight: "300 мл", price: 1550 }
+          ],
+          image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTXk_mIf2fhLHbm-W8LGU1Cix_B_jde7NO18hamBFF8sA&s=10"
+        },
+        {
+          id: 118,
+          category: "Кофе",
+          name: "Бамбл",
+          badge: "",
+          prices: [
+            { weight: "300 мл", price: 1600 }
+          ],
+          image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQbI95RVLMLkyJPNugl6SwpyJ8vqr4OQQ00O3NmhG0GVg&s=10"
+        },
+        {
+          id: 119,
+          category: "Кофе",
+          name: "Айс латте малиновый закат",
+          badge: "",
+          prices: [
+            { weight: "300 мл", price: 1550 }
+          ],
+          image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSpC8DyWAIXFk_bSnIJwdCPwl6y16FylddeIR-BCO0oQA&s"
+        },
+        {
+          id: 120,
+          category: "Чай",
+          name: "Чай по-казахски с тары",
+          badge: "",
+          prices: [
+            { weight: "0.6 мл", price: 1690 },
+            { weight: "1.0 мл", price: 2290 },
+            { weight: "1.6 мл", price: 2790 }
+          ],
+          image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQTjSMqli3q7kuTQ9xEeVBzwxfQeyo4RNr_6lQyqG-rHw&s=10"
+        },
+        {
+          id: 121,
+          category: "Чай",
+          name: "Марокканский",
+          badge: "",
+          prices: [
+            { weight: "0.6 мл", price: 1490 },
+            { weight: "1.0 мл", price: 2290 },
+            { weight: "1.6 мл", price: 2590 }
+          ],
+          image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT6Ljj4LGLtRAy9CWNYCycYnts0-Bypwq_DJ-4yww3hFw&s=10"
+        },
+        {
+          id: 122,
+          category: "Чай",
+          name: "Клубника и мята",
+          badge: "",
+          prices: [
+            { weight: "0.6 мл", price: 1490 },
+            { weight: "1.0 мл", price: 2290 },
+            { weight: "1.6 мл", price: 2590 }
+          ],
+          image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTFntmGj6CAdi-JnR03VFDpsLFGkeBdL-cKtp0J8Zipzw&s=10"
+        },
+        {
+          id: 123,
+          category: "Чай",
+          name: "Малина",
+          badge: "",
+          prices: [
+            { weight: "0.6 мл", price: 1490 },
+            { weight: "1.0 мл", price: 2290 },
+            { weight: "1.6 мл", price: 2590 }
+          ],
+          image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT9idt7CF4_hA5PswecMLb-SiL4zLNvIlMSWdW4JuJdBw&s=10"
+        },
+        {
+          id: 124,
+          category: "Чай",
+          name: "Ягодный",
+          badge: "",
+          prices: [
+            { weight: "0.6 мл", price: 1490 },
+            { weight: "1.0 мл", price: 2290 },
+            { weight: "1.6 мл", price: 2590 }
+          ],
+          image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT_GKcOvClgvoZ89HhMxxdyxO-QHPP2RZz5NvAqChkK6w&s=10"
+        },
+        {
+          id: 125,
+          category: "Чай",
+          name: "Апельсиновый с облепихой",
+          badge: "",
+          prices: [
+            { weight: "0.6 мл", price: 1490 },
+            { weight: "1.0 мл", price: 2290 },
+            { weight: "1.6 мл", price: 2590 }
+          ],
+          image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSaQGFTIjdbd1yajveJN9Zz4R79sWlTsVgCGJUA6dIhMQ&s=10"
+        },
+        {
+          id: 126,
+          category: "Чай",
+          name: "Чай глинтвейн",
+          badge: "",
+          prices: [
+            { weight: "0.6 мл", price: 1490 },
+            { weight: "1.0 мл", price: 2290 },
+            { weight: "1.6 мл", price: 2590 }
+          ],
+          image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTUb1ytf0bP6jlIPK9W2KaiQnuHLgoFQfBpXDaGhQujKA&s=10"
+        },
+        {
+          id: 127,
+          category: "Чай",
+          name: "Ташкентский",
+          badge: "",
+          prices: [
+            { weight: "0.6 мл", price: 1490 },
+            { weight: "1.0 мл", price: 2290 },
+            { weight: "1.6 мл", price: 2590 }
+          ],
+          image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRWdJkg10jFx2pdI0jsGZwhQhyL6llYOLnl2RZKE-U7eg&s=10"
+        },
+        {
+          id: 128,
+          category: "Чай",
+          name: "Черный",
+          badge: "",
+          prices: [
+            { weight: "0.6 мл", price: 800 },
+            { weight: "1.0 мл", price: 1000 },
+            { weight: "1.6 мл", price: 1200 }
+          ],
+          image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTTP5vUffXAEHn3-DBfbvYOiilZfRIvDlpHarVZZEI5cQ&s"
+        },
+        {
+          id: 129,
+          category: "Чай",
+          name: "Зеленый",
+          badge: "",
+          prices: [
+            { weight: "0.6 мл", price: 800 },
+            { weight: "1.0 мл", price: 1000 },
+            { weight: "1.6 мл", price: 1200 }
+          ],
+          image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQgGLiP5ssRibLoWCRLgDC0bQ-VlK5qqzsWXiyHpT8Bcw&s=10"
+        },
+        {
+          id: 130,
+          category: "Чай",
+          name: "Чай с молоком",
+          badge: "",
+          prices: [
+            { weight: "0.6 мл", price: 1000 },
+            { weight: "1.0 мл", price: 1200 },
+            { weight: "1.6 мл", price: 1400 }
+          ],
+          image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS6k7FR55qVJesT973Xpq3mqUepy1r0SzmMnf8iY2vHrg&s=10"
+        },
+        {
+          id: 131,
+          category: "Холодные напитки",
+          name: "Милкшейк Орео",
+          price: 1890,
+          badge: "",
+          image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRt104uswtkvAZKWX-i0Rj0H4p309u3mXDoKs35sYqk_A&s=10"
+        },
+        {
+          id: 132,
+          category: "Холодные напитки",
+          name: "Милкшейк клубничный микс",
+          price: 1890,
+          badge: "",
+          image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ8iccylsCr3JvLA30GOtC32ANLe9TSuSVRkBgsKLfPaw&s=10"
+        },
+        {
+          id: 133,
+          category: "Холодные напитки",
+          name: "Милкшейк шоколад",
+          price: 1890,
+          badge: "",
+          image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR1qKWhJgdXnKxyC3SUc3L9xCytSdJHpOCnO3JajaUDqg&s"
+        },
+        {
+          id: 134,
+          category: "Холодные напитки",
+          name: "Смузи банан-киви",
+          price: 1990,
+          badge: "",
+          image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQnCakUsFJxeSheC2KQi5T0hIha6NBsHdYglwO0iJpOcQ&s=10"
+        },
+        {
+          id: 135,
+          category: "Холодные напитки",
+          name: "Смузи банан-клубника",
+          price: 1990,
+          badge: "",
+          image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRFqiTma2nCmby5yQ-_-CQrVXTU9crfW7sRIlhShN4cng&s=10"
+        },
+        {
+          id: 136,
+          category: "Холодные напитки",
+          name: "Смузи летний микс",
+          price: 1990,
+          badge: "",
+          image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRcDTz9IVPI5FnkPvsTsMnas0TeG6W6nFPRKujJM0LCew&s=10"
+        },
+        {
+          id: 137,
+          category: "Холодные напитки",
+          name: "Cola",
+          prices: [
+            { weight: "250 мл", price: 880 },
+            { weight: "1 л", price: 1190 }
+          ],
+          badge: "",
+          image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSwviMeAwFs4AveszOG-3L7Ow9H0ZjhLOkY8ETzdeOUfA&s=10"
+        },
+        {
+          id: 138,
+          category: "Холодные напитки",
+          name: "Piko в ассортименте",
+          price: 1600,
+          badge: "",
+          image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSYMtRJt56KSWKWIJRPXrguFrkdwA0Gp8GFqrUqaNUcBA&s=10"
+        },
+        {
+          id: 139,
+          category: "Холодные напитки",
+          name: "Piko детский",
+          price: 600,
+          badge: "",
+          image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTREJnLbYjxGM9B2pmsKvgBZTuc1Mq5me2ULyyT0A9gtQ&s=10"
+        },
+        {
+          id: 140,
+          category: "Холодные напитки",
+          name: "Bonaqua",
+          price: 600,
+          badge: "",
+          image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ919EzkAnri2PvfXW6wQvN3UedONs0Cnp3KWDFQTJsiQ&s=10"
+        },
+        {
+          id: 141,
+          category: "Лимонады",
+          name: "Манго-маракуйя",
+          prices: [
+            { weight: "1 л", price: 1190 }
+          ],
+          badge: "",
+          image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQm7AeFhjIQxsirbo9yR9SPQLW54p1dkH7iSZ1fYm7SsA&s=10"
+        },
+        {
+          id: 142,
+          category: "Лимонады",
+          name: "Киви-лимонад",
+          price: 2190,
+          badge: "",
+          image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTVt3Rw93NBiG68tbZlLxK5uAtkWdtvTydJmg0vppACcA&s=10"
+        },
+        {
+          id: 143,
+          category: "Лимонады",
+          name: "Киви-лайм",
+          price: 2190,
+          badge: "",
+          image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRIKkHdOJ4y8l3JZ5VuogKz8nknhciQsFMkOuV1rYu38g&s=10"
+        },
+        {
+          id: 144,
+          category: "Лимонады",
+          name: "Клубника-лайм",
+          price: 2190,
+          badge: "",
+          image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQC85mz1L0XwpBZ2mrTdsWMzkVM7mY4mpYDgf5-maX-FA&s=10"
+        },
+        {
+          id: 145,
+          category: "Лимонады",
+          name: "Малина",
+          price: 2190,
+          badge: "",
+          image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTWTqlojGFxZ4-BV3IVjKnEK8e2Uqt98zFNfm2rz0BqCg&s=10"
+        },
+        {
+          id: 146,
+          category: "Лимонады",
+          name: "Мохито классический",
+          prices: [
+            { weight: "400 мл", price: 1390 },
+            { weight: "1 л", price: 2190 }
+          ],
+          badge: "",
+          image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQC8-c7T7jg7KSk7w-qJNOda0yqtPo0fCnppRB5O6yPaw&s=10"
+        },
+        {
+          id: 147,
+          category: "Лимонады",
+          name: "Мохито клубничный",
+          prices: [
+            { weight: "400 мл", price: 1390 },
+            { weight: "1 л", price: 2190 }
+          ],
+          badge: "",
+          image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQl6yt6zZu1JI_yLF0F8i_Aic_AWkUCEjLDuNcvHcSSAQ&s=10"
+        },
+        {
+          id: 148,
+          category: "Лимонады",
+          name: "Голубая лагуна",
+          prices: [
+            { weight: "400 мл", price: 1390 },
+            { weight: "1 л", price: 2190 }
+          ],
+          badge: "",
+          image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRpyaXbAZRUdUdTfIdN7yw87gq3vCPawL_r2irmMoXpeQ&s=10"
+        },
+        {
+          id: 149,
+          category: "Лимонады",
+          name: "Киви-лайм",
+          prices: [
+            { weight: "400 мл", price: 1390 }
+          ],
+          badge: "",
+          image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR7RsRj-FQCfMELcBa8KaP1VBEWrcChp4V9vijqQ79P2g&s=10"
+        },
+        {
+          id: 150,
+          category: "Лимонады",
+          name: "Лайм-апельсин",
+          prices: [
+            { weight: "400 мл", price: 1390 }
+          ],
+          badge: "",
+          image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRlnJ_4deKNuFLA0dLdRJ__IJKCVkFZSyoI6KAa0KpZxQ&s=10"
+        }
+      ]
+    };
+
+    document.addEventListener("DOMContentLoaded", () => {
+      const backdrop = document.getElementById("menu-drawer-backdrop");
+      const closeBtn = document.getElementById("menu-drawer-close");
+      const tabsContainer = document.getElementById("menu-category-tabs");
+      const searchInput = document.getElementById("menu-search-input");
+      const drawerBody = document.getElementById("menu-drawer-body");
+
+      const menuSource = window.MENU_DATA || { currency: "", items: [] };
+      const items = Array.isArray(menuSource.items) ? menuSource.items : [];
+      const currency = menuSource.currency || "";
+
+      let activeCategory = "Все";
+      let searchQuery = "";
+
+      function openMenuDrawer() {
+        if (!backdrop) return;
+        backdrop.classList.add("open");
+        backdrop.setAttribute("aria-hidden", "false");
+        document.body.classList.add("modal-open");
+      }
+
+      function closeMenuDrawer() {
+        if (!backdrop) return;
+        backdrop.classList.remove("open");
+        backdrop.setAttribute("aria-hidden", "true");
+        document.body.classList.remove("modal-open");
+      }
+
+      document.querySelectorAll("[data-open-menu]").forEach((btn) => {
+        btn.addEventListener("click", openMenuDrawer);
+      });
+
+      if (closeBtn) {
+        closeBtn.addEventListener("click", closeMenuDrawer);
+      }
+
+      if (backdrop) {
+        backdrop.addEventListener("click", (e) => {
+          if (e.target === backdrop) {
+            closeMenuDrawer();
+          }
+        });
+      }
+
+      // Лайтбокс для фотографий галереи и блюд
+      const lightbox = document.getElementById("lightbox");
+      const lightboxImg = document.getElementById("lightbox-img");
+      const lightboxClose = document.getElementById("lightbox-close");
+
+      function openLightbox(src, alt) {
+        if (!src || !lightbox || !lightboxImg) return;
+        lightboxImg.src = src;
+        lightboxImg.alt = alt || "Фото";
+        lightbox.classList.add("open");
+        lightbox.setAttribute("aria-hidden", "false");
+      }
+
+      function closeLightbox() {
+        if (!lightbox) return;
+        lightbox.classList.remove("open");
+        lightbox.setAttribute("aria-hidden", "true");
+      }
+
+      document.querySelectorAll(".gallery__item").forEach((img) => {
+        img.addEventListener("click", () => openLightbox(img.src, img.alt));
+      });
+
+      if (lightboxClose) {
+        lightboxClose.addEventListener("click", closeLightbox);
+      }
+
+      if (lightbox) {
+        lightbox.addEventListener("click", (e) => {
+          if (e.target === lightbox) {
+            closeLightbox();
+          }
+        });
+      }
+
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") {
+          if (lightbox && lightbox.classList.contains("open")) {
+            closeLightbox();
+          } else if (backdrop && backdrop.classList.contains("open")) {
+            closeMenuDrawer();
+          }
+        }
+      });
+
+      function formatPriceValue(rawPrice, currencyStr) {
+        const formatted =
+          typeof rawPrice === "number"
+            ? rawPrice.toLocaleString("ru-RU")
+            : String(rawPrice ?? "");
+        return `${formatted} ${currencyStr}`.trim();
+      }
+
+      function renderPriceBlock(item, currencyStr) {
+        if (Array.isArray(item.prices) && item.prices.length > 0) {
+          const variantsHtml = item.prices
+            .map(
+              (variant) => `
+                <span class="menu-list__variant">
+                  ${variant.weight ? `<span class="menu-list__variant-weight">${variant.weight}</span>` : ""}
+                  <span class="menu-list__variant-price">${formatPriceValue(variant.price, currencyStr)}</span>
+                </span>
+              `
+            )
+            .join("");
+
+          return `<div class="menu-list__variants">${variantsHtml}</div>`;
+        }
+
+        return `<span class="menu-list__price">${formatPriceValue(item.price, currencyStr)}</span>`;
+      }
+
+      function renderTabs() {
+        if (!tabsContainer) return;
+        const categories = ["Все", ...new Set(items.map((item) => item.category).filter(Boolean))];
+        tabsContainer.innerHTML = categories
+          .map(
+            (cat) => `
+              <button
+                type="button"
+                class="category-tab ${cat === activeCategory ? "active" : ""}"
+                data-category="${cat}">
+                ${cat}
+              </button>
+            `
+          )
+          .join("");
+
+        tabsContainer.querySelectorAll(".category-tab").forEach((tab) => {
+          tab.addEventListener("click", () => {
+            activeCategory = tab.dataset.category;
+            tabsContainer.querySelectorAll(".category-tab").forEach((t) => t.classList.remove("active"));
+            tab.classList.add("active");
+            renderMenuList();
+          });
+        });
+      }
+
+      function renderMenuList() {
+        if (!drawerBody) return;
+        const query = searchQuery.toLowerCase().trim();
+
+        const filtered = items.filter((item) => {
+          const matchesCategory = activeCategory === "Все" || item.category === activeCategory;
+          const matchesSearch =
+            !query ||
+            String(item.name || "").toLowerCase().includes(query) ||
+            String(item.description || "").toLowerCase().includes(query);
+          return matchesCategory && matchesSearch;
+        });
+
+        if (filtered.length === 0) {
+          drawerBody.innerHTML = `<div class="menu-list__empty">По вашему запросу позиций не найдено.</div>`;
+          return;
+        }
+
+        const grouped = new Map();
+        filtered.forEach((item) => {
+          const cat = item.category || "Меню";
+          if (!grouped.has(cat)) {
+            grouped.set(cat, []);
+          }
+          grouped.get(cat).push(item);
+        });
+
+        drawerBody.innerHTML = Array.from(grouped.entries())
+          .map(
+            ([categoryName, categoryItems]) => `
+              <section class="menu-category-block">
+                <h3 class="menu-category-block__title">${categoryName}</h3>
+                <ul class="menu-list">
+                  ${categoryItems
+                    .map((item) => {
+                      const hasThumb = Boolean(item.image);
+                      return `
+                        <li class="menu-list__item ${hasThumb ? "menu-list__item--with-thumb" : ""}">
+                          ${
+                            hasThumb
+                              ? `<img src="${item.image}" alt="${item.name}" class="menu-list__thumb" loading="lazy" onerror="this.style.display='none'">`
+                              : ""
+                          }
+                          <div class="menu-list__content">
+                            <div class="menu-list__row">
+                              <div class="menu-list__name-wrap">
+                                <span class="menu-list__name">${item.name}</span>
+                                ${!Array.isArray(item.prices) && item.weight ? `<span class="menu-list__weight">(${item.weight})</span>` : ""}
+                                ${item.badge ? `<span class="menu-list__badge">${item.badge}</span>` : ""}
+                              </div>
+                              ${renderPriceBlock(item, currency)}
+                            </div>
+                            ${item.description ? `<p class="menu-list__desc">${item.description}</p>` : ""}
+                          </div>
+                        </li>
+                      `;
+                    })
+                    .join("")}
+                </ul>
+              </section>
+            `
+          )
+          .join("");
+
+        drawerBody.querySelectorAll(".menu-list__thumb").forEach((thumb) => {
+          thumb.addEventListener("click", () => openLightbox(thumb.src, thumb.alt));
+        });
+      }
+
+      if (searchInput) {
+        searchInput.addEventListener("input", (e) => {
+          searchQuery = e.target.value;
+          renderMenuList();
+        });
+      }
+
+      // Копирование номера телефона по клику
+      async function copyTextToClipboard(text) {
+        if (navigator.clipboard && window.isSecureContext) {
+          await navigator.clipboard.writeText(text);
+          return;
+        }
+
+        const textarea = document.createElement("textarea");
+        textarea.value = text;
+        textarea.setAttribute("readonly", "");
+        textarea.style.position = "fixed";
+        textarea.style.left = "-9999px";
+        document.body.appendChild(textarea);
+        textarea.select();
+        document.execCommand("copy");
+        document.body.removeChild(textarea);
+      }
+
+      document.querySelectorAll(".copy-phone").forEach((btn) => {
+        const statusEl = btn.querySelector(".copy-phone__status");
+        const defaultLabel = statusEl ? statusEl.textContent : "Скопировать";
+        let resetTimer = null;
+
+        btn.addEventListener("click", async () => {
+          const rawPhone =
+            btn.dataset.phone ||
+            (btn.querySelector(".copy-phone__number")?.textContent || "").trim();
+
+          if (!rawPhone) return;
+
+          try {
+            await copyTextToClipboard(rawPhone);
+            btn.classList.add("copied");
+            if (statusEl) statusEl.textContent = "Скопировано!";
+
+            clearTimeout(resetTimer);
+            resetTimer = setTimeout(() => {
+              btn.classList.remove("copied");
+              if (statusEl) statusEl.textContent = defaultLabel;
+            }, 2000);
+          } catch (err) {
+            console.error("Не удалось скопировать номер:", err);
+            if (statusEl) statusEl.textContent = "Ошибка";
+          }
+        });
+      });
+
+      renderTabs();
+      renderMenuList();
+    });
+  </script>
+</body>
+</html>
